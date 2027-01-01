@@ -11,7 +11,7 @@ import io.morfly.streaming.data.impl.network.MovieDbApi
 import io.morfly.streaming.data.impl.storage.AppDatabase
 import io.morfly.streaming.data.impl.storage.dao.MoviesDao.Companion.QUERY_TRENDING
 import kotlinx.coroutines.flow.*
-import java.net.UnknownHostException
+import java.io.IOException
 import javax.inject.Inject
 
 
@@ -40,7 +40,7 @@ class DefaultMoviesRepository @Inject constructor(
     internal suspend fun getTrendingMoviesFromNetwork(): List<Movie>? {
         val networkMovies = try {
             networkApi.trendingMovies(MovieDbApi.TIME_WINDOW_WEEK).results
-        } catch (e: UnknownHostException) {
+        } catch (e: IOException) {
             return null
         }
         val domainMovies = networkMovies.map(mapper::networkToDomain)
